@@ -1,0 +1,42 @@
+pipeline {
+    agent any
+
+    triggers {
+        githubPush()
+    }
+
+    stages {
+        stage('Repository Checkout') {
+            steps {
+                echo 'Repository Checkout Started'
+                checkout scm
+            }
+        }
+
+        stage('Dependency Installation') {
+            steps {
+                echo 'Installing Dependencies'
+                sh 'npm install'
+            }
+        }
+
+        stage('Automated Testing') {
+            steps {
+                echo 'Running Tests'
+                sh 'npm test'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'BUILD SUCCESSFUL!'
+        }
+        failure {
+            echo 'BUILD FAILED!'
+        }
+        always {
+            echo 'Pipeline Completed'
+        }
+    }
+}
